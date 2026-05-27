@@ -1,0 +1,93 @@
+/* Custom Variables */
+:root {
+    --gold: #d4af37;
+    --dark: #333333;
+    --light: #f9f9f9;
+}
+
+/* Utilities */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    background-color: #f5f5f5; /* Outer background to make the center 500px pop */
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+::-webkit-scrollbar-thumb {
+    background: #cccccc;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #999999;
+}
+
+/* Selection */
+::selection {
+    background-color: var(--dark);
+    color: #fff;
+}
+
+/* Custom Scrollbar for Wishlist */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+
+/* Animations */
+.spin-slow {
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Flower Petals Animation */
+.petal {
+    position: fixed;
+    top: -10vh;
+    width: 15px;
+    height: 15px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 15px 0px;
+    z-index: 100;
+    pointer-events: none;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg) translateX(50px);
+        opacity: 0.2;
+    }
+}
+
+/* Envelope transition out */
+.envelope-out {
+    transform: translateY(-100vh);
+    opacity: 0;
+}
+
+/* Native select styling override for iOS/Webkit */
+select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+    background-repeat: no-repeat;
+    background-position-x: 98%;
+    background-position-y: 50%;
+}

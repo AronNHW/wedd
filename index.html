@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Justin & Sisca</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        theme: {
+                            light: '#f9f9f9',
+                            dark: '#333333',
+                            gray: '#f0f0f0',
+                            accent: '#8a8a8a'
+                        }
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                        cursive: ['"Great Vibes"', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="font-poppins antialiased text-gray-800 bg-white overflow-hidden">
+    
+    <!-- Envelope Cover -->
+    <div id="envelope" class="fixed inset-0 z-50 flex flex-col items-center justify-between bg-cover bg-center transition-transform duration-1000 ease-in-out pb-20" style="background-image: url('https://via.placeholder.com/1080x1920/e0e0e0/333333?text=Gambar+1+(Cover)');">
+        <div class="absolute inset-0 bg-black/40 z-0"></div>
+        
+        <div class="relative z-10 w-full text-center pt-20" data-aos="fade-down" data-aos-duration="1500">
+            <h3 class="font-poppins text-xs tracking-[0.3em] text-white uppercase mb-4">The Wedding Of</h3>
+            <h1 class="font-cursive text-6xl md:text-8xl text-white font-normal drop-shadow-md">Justin & Sisca</h1>
+        </div>
+
+        <div class="relative z-10 text-center bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 w-[85%] max-w-sm mb-10" data-aos="fade-up" data-aos-duration="1500">
+            <p class="text-xs text-gray-200 mb-2 uppercase tracking-widest">Kepada Yth.</p>
+            <p class="text-lg text-white font-semibold mb-6">Bapak/Ibu/Saudara/i</p>
+            <button id="btn-open" class="bg-white text-black px-8 py-3 rounded-full text-sm font-semibold hover:bg-gray-200 transition-colors shadow-lg flex items-center justify-center mx-auto w-full max-w-[200px]">
+                <i class="fa-solid fa-envelope-open-text mr-2"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div id="main-content" class="hidden opacity-0 transition-opacity duration-1000 bg-white max-w-[500px] mx-auto shadow-2xl min-h-screen relative">
+        
+        <!-- Navbar -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 z-40 bg-white border-t border-gray-200 w-full max-w-[500px] flex justify-around items-center py-3 text-gray-500 text-xs font-medium">
+            <a href="#hero" class="flex flex-col items-center gap-1 hover:text-black transition-colors">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span>Cover</span>
+            </a>
+            <a href="#couple" class="flex flex-col items-center gap-1 hover:text-black transition-colors">
+                <i class="fa-solid fa-heart text-lg"></i>
+                <span>Couple</span>
+            </a>
+            <a href="#event" class="flex flex-col items-center gap-1 hover:text-black transition-colors">
+                <i class="fa-solid fa-calendar-days text-lg"></i>
+                <span>Event</span>
+            </a>
+            <a href="#gallery" class="flex flex-col items-center gap-1 hover:text-black transition-colors">
+                <i class="fa-solid fa-image text-lg"></i>
+                <span>Gallery</span>
+            </a>
+        </nav>
+
+        <!-- Floating Music & WA -->
+        <div class="fixed top-4 right-4 z-40 flex flex-col gap-3 max-w-[500px] w-full" style="left: 50%; transform: translateX(-50%); pointer-events: none;">
+            <div class="absolute right-4 top-0 pointer-events-auto">
+                <button id="music-toggle" class="w-10 h-10 bg-white rounded-full shadow-lg text-gray-700 flex items-center justify-center hover:bg-gray-100 transition-colors spin-slow border border-gray-200">
+                    <i class="fa-solid fa-music text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <audio id="bg-music" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-[80vh] flex flex-col justify-end text-center pb-20 bg-cover bg-center" style="background-image: url('https://via.placeholder.com/1080x1920/f0f0f0/333333?text=Gambar+2+(Hero)');">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            
+            <div class="relative z-10 text-white px-6" data-aos="fade-up">
+                <p class="font-poppins text-xs tracking-[0.2em] mb-2 uppercase">The Wedding Of</p>
+                <h1 class="font-cursive text-5xl mb-4 font-normal">Justin & Sisca</h1>
+                <div class="flex justify-center items-center gap-4 text-sm font-light mt-6">
+                    <div class="text-center">
+                        <p class="font-bold text-lg">15</p>
+                        <p class="text-xs">Hari</p>
+                    </div>
+                    <span>:</span>
+                    <div class="text-center">
+                        <p class="font-bold text-lg">04</p>
+                        <p class="text-xs">Jam</p>
+                    </div>
+                    <span>:</span>
+                    <div class="text-center">
+                        <p class="font-bold text-lg">30</p>
+                        <p class="text-xs">Menit</p>
+                    </div>
+                    <span>:</span>
+                    <div class="text-center">
+                        <p class="font-bold text-lg">12</p>
+                        <p class="text-xs">Detik</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Opening Quote Section -->
+        <section class="py-16 bg-white text-center px-8">
+            <div data-aos="fade-up">
+                <h2 class="font-playfair text-xl text-black mb-4 uppercase tracking-widest border-b border-black inline-block pb-1">Our Wedding</h2>
+                <p class="text-gray-600 text-sm leading-relaxed mt-6 font-light">
+                    "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir."
+                </p>
+                <p class="text-xs text-gray-500 mt-4 font-semibold">(QS. Ar-Rum: 21)</p>
+            </div>
+            <div class="mt-10 rounded-t-full overflow-hidden border-4 border-gray-100" data-aos="zoom-in">
+                <img src="https://via.placeholder.com/800x600/f0f0f0/333333?text=Gambar+3+(Quote+Photo)" alt="Couple" class="w-full h-auto object-cover aspect-[4/3]">
+            </div>
+        </section>
+
+        <!-- The Groom Section -->
+        <section id="couple" class="py-16 bg-gray-50 px-8 text-center border-t border-gray-200">
+            <div data-aos="fade-up">
+                <h2 class="font-playfair text-2xl text-black uppercase tracking-[0.2em] mb-8 font-bold">The Groom</h2>
+                <div class="w-48 h-48 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg mb-6">
+                    <img src="https://via.placeholder.com/400x400/e0e0e0/333333?text=Gambar+4+(Groom)" alt="Groom" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-cursive text-4xl text-black mb-2">Tobias Justin</h3>
+                <p class="text-xs text-gray-500 uppercase tracking-widest mb-4">Putra Pertama Dari</p>
+                <p class="text-sm text-black font-semibold mb-1">Bapak Johannes</p>
+                <p class="text-sm text-black font-semibold mb-6">& Ibu Maria</p>
+                <a href="#" class="inline-flex items-center justify-center w-10 h-10 bg-black text-white rounded-full hover:bg-gray-800 transition-colors">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="flex justify-center items-center py-8 bg-gray-50">
+            <h2 class="font-cursive text-5xl text-gray-400">&</h2>
+        </div>
+
+        <!-- The Bride Section -->
+        <section class="py-16 bg-gray-50 px-8 text-center border-b border-gray-200">
+            <div data-aos="fade-up">
+                <h2 class="font-playfair text-2xl text-black uppercase tracking-[0.2em] mb-8 font-bold">The Bride</h2>
+                <div class="w-48 h-48 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg mb-6">
+                    <img src="https://via.placeholder.com/400x400/e0e0e0/333333?text=Gambar+5+(Bride)" alt="Bride" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-cursive text-4xl text-black mb-2">Sisca Kohl</h3>
+                <p class="text-xs text-gray-500 uppercase tracking-widest mb-4">Putri Pertama Dari</p>
+                <p class="text-sm text-black font-semibold mb-1">Bapak Anthony</p>
+                <p class="text-sm text-black font-semibold mb-6">& Ibu Stephanie</p>
+                <a href="#" class="inline-flex items-center justify-center w-10 h-10 bg-black text-white rounded-full hover:bg-gray-800 transition-colors">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Save The Date & Countdown -->
+        <section class="py-16 bg-white px-8 text-center relative">
+            <div data-aos="fade-up">
+                <h2 class="font-cursive text-4xl text-black mb-2">Save The Date</h2>
+                <p class="font-playfair text-lg text-black uppercase tracking-widest mb-8 border-b border-black inline-block pb-1">15 . 08 . 2026</p>
+                
+                <div id="countdown" class="flex justify-center gap-3 max-w-sm mx-auto mb-10">
+                    <div class="flex-1 bg-gray-50 py-4 rounded-lg border border-gray-200">
+                        <span id="days" class="text-2xl font-playfair font-bold text-black block mb-1">00</span>
+                        <span class="text-[10px] text-gray-500 uppercase tracking-widest block">Hari</span>
+                    </div>
+                    <div class="flex-1 bg-gray-50 py-4 rounded-lg border border-gray-200">
+                        <span id="hours" class="text-2xl font-playfair font-bold text-black block mb-1">00</span>
+                        <span class="text-[10px] text-gray-500 uppercase tracking-widest block">Jam</span>
+                    </div>
+                    <div class="flex-1 bg-gray-50 py-4 rounded-lg border border-gray-200">
+                        <span id="minutes" class="text-2xl font-playfair font-bold text-black block mb-1">00</span>
+                        <span class="text-[10px] text-gray-500 uppercase tracking-widest block">Menit</span>
+                    </div>
+                    <div class="flex-1 bg-gray-50 py-4 rounded-lg border border-gray-200">
+                        <span id="seconds" class="text-2xl font-playfair font-bold text-black block mb-1">00</span>
+                        <span class="text-[10px] text-gray-500 uppercase tracking-widest block">Detik</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Map Preview -->
+            <div class="rounded-2xl overflow-hidden shadow-lg border border-gray-200" data-aos="zoom-in">
+                <img src="https://via.placeholder.com/600x400/e0e0e0/333333?text=Gambar+6+(Map+Preview)" alt="Map" class="w-full h-auto object-cover">
+                <div class="bg-black text-white p-4">
+                    <p class="text-xs font-medium mb-3"><i class="fa-solid fa-map-pin mr-2 text-red-500"></i>Gunakan jari + scroll untuk memperbesar atau memperkecil peta</p>
+                    <a href="https://maps.google.com" target="_blank" class="block w-full bg-white text-black py-2 rounded-md text-xs font-bold uppercase tracking-widest hover:bg-gray-200 transition-colors">
+                        Buka Peta Lokasi
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Details (Susunan Acara) -->
+        <section id="event" class="py-16 bg-gray-50 px-8 text-center">
+            <h2 class="font-cursive text-5xl text-black mb-10" data-aos="fade-up">Susunan Acara</h2>
+            
+            <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 before:to-transparent">
+                
+                <!-- Akad Nikah -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active" data-aos="fade-up">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-black text-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow">
+                        <i class="fa-solid fa-ring text-sm"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-6 rounded-xl shadow-md border border-gray-100 text-left md:text-center md:group-odd:text-right">
+                        <h3 class="font-playfair text-xl font-bold text-black mb-2">Akad Nikah</h3>
+                        <p class="text-sm text-black font-semibold mb-1">Sabtu, 15 Agustus 2026</p>
+                        <p class="text-xs text-gray-500 mb-3">08.00 WIB - Selesai</p>
+                        <div class="h-px w-12 bg-gray-300 mb-3 md:mx-auto md:group-odd:ml-auto md:group-odd:mr-0"></div>
+                        <p class="text-xs text-gray-600">Masjid Al-Akbar Surabaya<br>Jl. Masjid Al-Akbar Timur No.1</p>
+                    </div>
+                </div>
+
+                <!-- Resepsi -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active" data-aos="fade-up">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-black text-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow">
+                        <i class="fa-solid fa-champagne-glasses text-sm"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-6 rounded-xl shadow-md border border-gray-100 text-left md:text-center md:group-even:text-left">
+                        <h3 class="font-playfair text-xl font-bold text-black mb-2">Resepsi Pernikahan</h3>
+                        <p class="text-sm text-black font-semibold mb-1">Sabtu, 15 Agustus 2026</p>
+                        <p class="text-xs text-gray-500 mb-3">11.00 WIB - Selesai</p>
+                        <div class="h-px w-12 bg-gray-300 mb-3 md:mx-auto md:group-even:mr-auto md:group-even:ml-0"></div>
+                        <p class="text-xs text-gray-600">Grand Ballroom Hotel Majapahit<br>Jl. Tunjungan No.65</p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Live Streaming Box (Optional) -->
+            <div class="mt-12 bg-black text-white p-6 rounded-xl" data-aos="fade-up">
+                <i class="fa-solid fa-video text-2xl mb-3"></i>
+                <h3 class="font-playfair text-lg mb-2">Live Streaming</h3>
+                <p class="text-xs text-gray-400 mb-4">Bagi yang tidak dapat hadir, dapat menyaksikan siaran langsung melalui link berikut:</p>
+                <a href="#" class="inline-block bg-white text-black px-6 py-2 rounded text-xs font-bold uppercase tracking-widest hover:bg-gray-200 transition-colors">Buka YouTube</a>
+            </div>
+        </section>
+
+        <!-- Love Story -->
+        <section class="py-16 bg-white px-8">
+            <h2 class="font-cursive text-5xl text-black text-center mb-10" data-aos="fade-up">Sebuah Kisah</h2>
+            
+            <div class="space-y-12">
+                <!-- Story 1 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden shadow-sm border border-gray-100" data-aos="fade-up">
+                    <img src="https://via.placeholder.com/600x400/e0e0e0/333333?text=Gambar+7+(Story+1)" alt="Story 1" class="w-full h-48 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="font-playfair text-lg font-bold text-black mb-1">Pertemuan Di Kampus</h3>
+                        <p class="text-xs text-gray-400 font-semibold mb-4 uppercase tracking-widest">Agustus 2022</p>
+                        <p class="text-sm text-gray-600 font-light leading-relaxed">Berawal dari pertemuan tidak disengaja di sebuah acara kampus, kami mulai mengenal satu sama lain dan menjalin pertemanan yang dekat.</p>
+                    </div>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden shadow-sm border border-gray-100" data-aos="fade-up">
+                    <img src="https://via.placeholder.com/600x400/e0e0e0/333333?text=Gambar+8+(Story+2)" alt="Story 2" class="w-full h-48 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="font-playfair text-lg font-bold text-black mb-1">Lamaran</h3>
+                        <p class="text-xs text-gray-400 font-semibold mb-4 uppercase tracking-widest">Februari 2026</p>
+                        <p class="text-sm text-gray-600 font-light leading-relaxed">Dengan niat yang tulus dan keseriusan, keluarga besar bertemu untuk mengikat janji suci dan merencanakan pernikahan kami.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-16 bg-gray-50 px-8 text-center">
+            <h2 class="font-cursive text-5xl text-black mb-10" data-aos="fade-up">Our Gallery</h2>
+            
+            <!-- Video Embed -->
+            <div class="rounded-xl overflow-hidden shadow-lg mb-8" data-aos="zoom-in">
+                <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <!-- Photo Grid -->
+            <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-lg overflow-hidden shadow-sm gallery-item cursor-pointer" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://via.placeholder.com/400x600/e0e0e0/333333?text=Gambar+9+(Gallery)" alt="Gallery 1" class="w-full h-full object-cover aspect-[2/3]">
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-sm gallery-item cursor-pointer" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://via.placeholder.com/400x600/e0e0e0/333333?text=Gambar+10+(Gallery)" alt="Gallery 2" class="w-full h-full object-cover aspect-[2/3]">
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-sm gallery-item cursor-pointer" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://via.placeholder.com/600x400/e0e0e0/333333?text=Gambar+11+(Gallery)" alt="Gallery 3" class="w-full h-full object-cover aspect-[3/2] col-span-2">
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-sm gallery-item cursor-pointer" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://via.placeholder.com/400x400/e0e0e0/333333?text=Gambar+12+(Gallery)" alt="Gallery 4" class="w-full h-full object-cover aspect-square">
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-sm gallery-item cursor-pointer" data-aos="zoom-in" data-aos-delay="500">
+                    <img src="https://via.placeholder.com/400x400/e0e0e0/333333?text=Gambar+13+(Gallery)" alt="Gallery 5" class="w-full h-full object-cover aspect-square">
+                </div>
+            </div>
+        </section>
+
+        <!-- Wedding Gift Section -->
+        <section class="py-16 bg-white px-8 text-center">
+            <h2 class="font-cursive text-5xl text-black mb-4" data-aos="fade-up">Wedding Gift</h2>
+            <p class="text-sm text-gray-500 font-light mb-10" data-aos="fade-up">Doa Restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara cashless.</p>
+            
+            <div class="space-y-6">
+                <!-- BCA Card -->
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm border border-gray-200" data-aos="zoom-in">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Central_Asia.svg/2560px-Bank_Central_Asia.svg.png" alt="BCA" class="h-8 mx-auto mb-4">
+                    <p class="text-xl font-bold text-black tracking-widest mb-1" id="rek-bca">1234567890</p>
+                    <p class="text-sm text-gray-500 mb-6 uppercase">A.N. Justin Tobias</p>
+                    <button onclick="copyText('rek-bca', 'Rekening BCA')" class="w-full bg-black text-white py-2 rounded text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors mb-2 flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i> Salin Rekening
+                    </button>
+                    <button class="w-full bg-green-500 text-white py-2 rounded text-xs font-bold uppercase tracking-widest hover:bg-green-600 transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i> Konfirmasi Hadiah
+                    </button>
+                </div>
+
+                <!-- BRI Card -->
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm border border-gray-200" data-aos="zoom-in">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/BRI_2020.svg/2560px-BRI_2020.svg.png" alt="BRI" class="h-8 mx-auto mb-4">
+                    <p class="text-xl font-bold text-black tracking-widest mb-1" id="rek-bri">0987654321</p>
+                    <p class="text-sm text-gray-500 mb-6 uppercase">A.N. Sisca Kohl</p>
+                    <button onclick="copyText('rek-bri', 'Rekening BRI')" class="w-full bg-black text-white py-2 rounded text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors mb-2 flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i> Salin Rekening
+                    </button>
+                    <button class="w-full bg-green-500 text-white py-2 rounded text-xs font-bold uppercase tracking-widest hover:bg-green-600 transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i> Konfirmasi Hadiah
+                    </button>
+                </div>
+
+                <!-- Send Gift Box (Physical) -->
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm border border-gray-200" data-aos="zoom-in">
+                    <i class="fa-solid fa-gift text-3xl text-gray-400 mb-4"></i>
+                    <h3 class="font-playfair text-lg font-bold text-black mb-2">Kirim Kado Fisik</h3>
+                    <p class="text-sm text-gray-500 mb-6 leading-relaxed" id="alamat-kado">
+                        Jl. Tunjungan No.65, Genteng, Surabaya, Jawa Timur 60275<br>
+                        (Penerima: Justin Tobias)
+                    </p>
+                    <button onclick="copyText('alamat-kado', 'Alamat')" class="w-full bg-black text-white py-2 rounded text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i> Salin Alamat
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP Form Section -->
+        <section class="py-16 bg-gray-50 px-8 pb-32 border-t border-gray-200">
+            <h2 class="font-cursive text-5xl text-black text-center mb-8" data-aos="fade-up">RSVP & Wishes</h2>
+            
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 mb-10" data-aos="fade-up">
+                <form id="rsvp-form" class="space-y-4 text-left">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-widest mb-1">Nama</label>
+                        <input type="text" id="name" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded focus:ring-1 focus:ring-black focus:border-black outline-none text-sm transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-widest mb-1">Kehadiran</label>
+                        <select id="attendance" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded focus:ring-1 focus:ring-black focus:border-black outline-none text-sm transition-all appearance-none">
+                            <option value="" disabled selected>Pilih Kehadiran...</option>
+                            <option value="Hadir">Ya, Saya akan hadir</option>
+                            <option value="Tidak Hadir">Maaf, saya tidak bisa hadir</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-widest mb-1">Jumlah Tamu</label>
+                        <select id="guests" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded focus:ring-1 focus:ring-black focus:border-black outline-none text-sm transition-all appearance-none">
+                            <option value="1">1 Orang</option>
+                            <option value="2">2 Orang</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-widest mb-1">Ucapan & Doa</label>
+                        <textarea id="message" rows="4" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded focus:ring-1 focus:ring-black focus:border-black outline-none text-sm resize-none transition-all"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-black text-white py-3 rounded text-sm font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors mt-2">
+                        Kirim Ucapan
+                    </button>
+                </form>
+            </div>
+
+            <!-- Comments List -->
+            <div data-aos="fade-up">
+                <h3 class="font-playfair text-xl font-bold text-black mb-4">Ucapan <span id="wishes-count" class="text-gray-400 text-sm font-normal">(0)</span></h3>
+                <div id="wishes-container" class="space-y-4 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar text-left">
+                    <!-- Wishes will be injected here -->
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[60] bg-black/95 hidden items-center justify-center opacity-0 transition-opacity duration-300">
+        <button id="lightbox-close" class="absolute top-6 right-6 text-white text-4xl hover:text-gray-400 transition-colors">&times;</button>
+        <img id="lightbox-img" src="" alt="Gallery Full" class="max-w-[90%] max-h-[90vh] object-contain rounded-lg shadow-2xl transition-transform duration-300 scale-95">
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[70] bg-black text-white px-6 py-3 rounded shadow-lg transform -translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2 text-sm font-medium">
+        <i class="fa-solid fa-check-circle text-green-400"></i>
+        <span id="toast-msg">Berhasil disalin!</span>
+    </div>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
